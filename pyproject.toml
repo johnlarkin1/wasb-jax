@@ -1,0 +1,56 @@
+[project]
+name = "wasb-jax"
+version = "0.1.0"
+description = "JAX/Flax port of the WASB sports ball detector (HRNet), with a PyTorch checkpoint converter and parity checks."
+requires-python = ">=3.12"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+authors = [{ name = "John Larkin", email = "john@johnjlarkin.com" }]
+dependencies = [
+    "flax>=0.10",
+    "jax>=0.4.35",
+    "numpy>=1.26",
+]
+
+# Only reading a PyTorch checkpoint and running the parity check need torch.
+[project.optional-dependencies]
+torch = ["torch>=2.3"]
+
+[project.scripts]
+wasb-jax = "wasb_jax.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.10",
+    "pytest>=8.0",
+    "ruff>=0.4",
+    "torch>=2.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wasb_jax"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+# The upstream PyTorch reference is vendored byte-for-byte, so it is not linted or reformatted.
+extend-exclude = ["parity/reference"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+files = ["src", "tests"]
+exclude = ["parity/reference/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
