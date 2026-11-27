@@ -2,6 +2,19 @@
 
 > original reference repo: <https://github.com/nttcom/WASB-SBDT>
 
+> [!IMPORTANT]
+> The code is MIT, as is upstream (see `NOTICE.md`).
+>
+> I'm trying to get better at jax, and these are pertinent models to some other lighter research
+> work I'm doing. I don't ship any weights with this repo. Again, this is for research only. If
+> you convert anything using this repo (`wasb-jax convert`), you'll need to provide the license and
+> source, and both are stored in the output file that's generated.
+>
+> Some other repos in a similar gist:
+>
+> - [rfdetr-jax](https://github.com/johnlarkin1/rfdetr-jax): RF-DETR object detection in Flax/JAX
+> - [rtmpose-jax](https://github.com/johnlarkin1/rtmpose-jax): RTMPose pose estimation in Flax/JAX
+
 A JAX/Flax port of **WASB**, the sports ball detector from
 [Widely Applicable Strong Baseline for Sports Ball Detection and Tracking](https://arxiv.org/abs/2311.05237)
 (Tarashima et al., BMVC 2023), with a converter for the PyTorch checkpoints published in
@@ -100,20 +113,6 @@ This is a small shared CPU and the PyTorch side is plain eager mode with no `cha
 `torch.compile`, so read it as "the port is not slower", not as a tuned comparison. **No GPU
 or Apple Silicon numbers have been measured.**
 
-## Weights and licences
-
-The code is MIT, as is upstream (see `NOTICE.md`).
-
-I'm trying to get better at jax, and these are pertinent models to some other lighter research
-work I'm doing. I don't ship any weights with this repo. Again, this is for research only. If
-you convert anything using this repo (`wasb-jax convert`), you'll need to provide the license and
-source, and both are stored in the output file that's generated.
-
-Some other repos in a similar gist:
-
-- [rfdetr-jax](https://github.com/johnlarkin1/rfdetr-jax): RF-DETR object detection in Flax/JAX
-- [rtmpose-jax](https://github.com/johnlarkin1/rtmpose-jax): RTMPose pose estimation in Flax/JAX
-
 ## Known differences from upstream
 
 - Arrays are NHWC.
@@ -143,5 +142,4 @@ uv run python -m parity.benchmark
 
 ## Authorship
 
-Written by John Larkin with substantial help from Claude, Anthropic's AI model, which wrote much of
-the code.
+curated by me and claude
